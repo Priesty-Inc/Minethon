@@ -21,6 +21,10 @@ BLOCK_NAMES = {
     BlockType.OAK_LOG: "Oak Log",
     BlockType.OAK_LEAVES: "Oak Leaves",
     BlockType.STONE: "Stone",
+    BlockType.GRASS: "Grass Block",
+    BlockType.OAK_PLANKS: "Oak Planks",
+    BlockType.COBBLED_DEEPSLATE: "Cobbled Deepslate",
+    BlockType.STONE_BRICKS: "Stone Bricks",
 }
 
 cdef unsigned seed = 0
@@ -179,6 +183,14 @@ while True:
                     player.selected_block = BlockType.OAK_LEAVES
                 elif event.key == pygame.K_5:
                     player.selected_block = BlockType.STONE
+                elif event.key == pygame.K_6:
+                    player.selected_block = BlockType.GRASS
+                elif event.key == pygame.K_7:
+                    player.selected_block = BlockType.OAK_PLANKS
+                elif event.key == pygame.K_8:
+                    player.selected_block = BlockType.STONE_BRICKS
+                elif event.key == pygame.K_9:
+                    player.selected_block =BlockType.COBBLED_DEEPSLATE
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 mouse_x, mouse_y = event.pos
                 target_col = (mouse_x + camera_x) // 16
@@ -244,8 +256,8 @@ while True:
             screen.blit(player.image, (player.rect.x - camera_x, player.rect.y))
             player.draw_hearts(screen)
             held_name = BLOCK_NAMES.get(player.selected_block, "Unknown")
-            hud_text = font.render(f"Hand: {held_name} (Keys 1-5)", False, (255, 255, 255))
-            hud_shadow = font.render(f"Hand: {held_name} (Keys 1-5)", False, (56, 56, 56))
+            hud_text = font.render(f"Hand: {held_name} (Keys 1-9)", False, (255, 255, 255))
+            hud_shadow = font.render(f"Hand: {held_name} (Keys 1-9)", False, (56, 56, 56))
             screen.blit(hud_shadow, (WIDTH - hud_text.get_width() - 8, 12))
             screen.blit(hud_text, (WIDTH - hud_text.get_width() - 10, 10))
 
