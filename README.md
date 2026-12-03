@@ -35,7 +35,7 @@ Minethon is still in it's early stage, so it only has barebone features. RIght n
 - Tree generation 
 
 ## Contributing 
-Check out [CONTRIBUTING.md] for information on contributing to the project. This project is working towards 2.5D, so for now contributions towards the 1D engine will be ignored
+Check out [CONTRIBUTING.md](CONTRIBUTING.md) for information on contributing to the project. This project is working towards 2.5D, so for now contributions towards the 2D engine will be ignored
 
 ## License
 This project is licensed under the copyleft AGPLv3 license, for more info, check the [LICENSE](LICENSE) file. 
