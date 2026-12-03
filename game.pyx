@@ -11,7 +11,7 @@ from items import ItemType, BlockType, Item, item_assets, block_assets, item_pla
 from player import Player
 from utils import load_texture
 from noise import Noise1D, Noise2D, perlin1d, perlin2d, brownian
-from random import choice, getrandbits, random, seed as set_random_seed
+from random import choice, getrandbits, random, randint, seed as set_random_seed
 from widgets import Button, TextInput
 from splashes import SPLASH_TEXT
 
@@ -245,6 +245,25 @@ while True:
             mouse_x, mouse_y = pygame.mouse.get_pos()
             hover_col = (mouse_x + camera_x) // 16
             hover_row = mouse_y // 16
+
+            for i in range(20):
+                row = randint(1,len(world) - 2)
+                col = randint(1,len(world[0]) - 2)
+                match world[row][col]:
+                    case BlockType.GRASS:
+                        if is_solid_block[world[row-1][col]]:
+                            world[row][col] = BlockType.DIRT
+                        else:
+                            for i in range(-1,2):
+                                if world[row+i][col-1] == BlockType.DIRT:
+                                    if not is_solid_block[world[row+i-1][col-1]]:
+                                        world[row+i][col-1] = BlockType.GRASS
+                                if world[row+i][col+1] == BlockType.DIRT:
+                                    if not is_solid_block[world[row+i-1][col+1]]:
+                                        world[row+i][col+1] = BlockType.GRASS
+                    case _:
+                        pass
+
 
             if 0 <= hover_col < WORLD_COLUMNS and 0 <= hover_row < WORLD_ROWS:
                 block_center_x = hover_col * 16 + 8
