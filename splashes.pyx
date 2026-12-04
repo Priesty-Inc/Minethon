@@ -15,9 +15,11 @@ SPLASH_TEXT = [
     "Bascially copyright\n infringement",
     "It's ok, It's \nprobably fair use",
     "Time to Mine!",
-    "More than 0 sold!"
-    "Cloned over 100 times!"
-    "It's a game... maybe..."
-    "It's not a bug, \nI'ts a feature"
-    "Slower than Python\n(In Compilation)"
+    "More than 0 sold!",
+    "Cloned over 100 times!",
+    "It's a game... maybe...",
+    "It's not a bug, \nI'ts a feature",
+    "Slower than Python\n(In Compilation)",
+    "Made with AI (jk)",
+    "Read the code!",
 ]
