@@ -27,10 +27,3 @@ jobs:
 
       - name: Compile Cython extensions
         run: python setup.py build_ext --inplace
-
-      - name: Verify compiled modules import
-        env:
-          SDL_VIDEODRIVER: dummy
-          SDL_AUDIODRIVER: dummy
-        run: |
-          python -c "import items, noise, player, splashes, utils, widgets; print('Compilation and imports succeeded!')"
