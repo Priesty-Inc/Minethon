@@ -119,8 +119,28 @@ title_logo = pygame.transform.smoothscale(title_logo, (logo_width, logo_height))
 title_logo_rect = title_logo.get_rect(midbottom=(seed_input.rect.centerx, seed_label_rect.top - 50))
 splash_message = choice(SPLASH_TEXT)
 splash_font = pygame.font.Font("assets/fonts/Minecraft.otf", 22)
-splash_text = splash_font.render(splash_message, False, (255, 255, 0))
-splash_shadow = splash_font.render(splash_message, False, (56, 56, 0))
+
+def render_splash(message, color):
+    normalized_message = message.replace("\r\n", "\n").replace("\r", "\n")
+    if "\n" not in normalized_message:
+        return splash_font.render(normalized_message, False, color)
+
+    lines = normalized_message.split("\n")
+    rendered_lines = [splash_font.render(line, False, color) for line in lines]
+    line_height = splash_font.get_linesize()
+    surface = pygame.Surface(
+        (max(1, max(line.get_width() for line in rendered_lines)), line_height * len(lines)),
+        pygame.SRCALPHA,
+    )
+    for index, line in enumerate(rendered_lines):
+        surface.blit(
+            line,
+            ((surface.get_width() - line.get_width()) // 2, index * line_height),
+        )
+    return surface
+
+splash_text = render_splash(splash_message, (255, 255, 0))
+splash_shadow = render_splash(splash_message, (56, 56, 0))
 splash_text = pygame.transform.rotate(splash_text, 20)
 splash_shadow = pygame.transform.rotate(splash_shadow, 20)
 splash_rect = splash_text.get_rect(
