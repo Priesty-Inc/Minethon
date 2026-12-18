@@ -23,6 +23,19 @@ python setup.py build_ext --inplace
 python main.py
 ```
 
+# How to Play
+## Controls 
+- WASD to move
+- Number keys 1-9 to switch blocks
+-  Left Click: Break Block
+-  Right Click: Place Block
+
+## Main Menu
+Use the seed box to enter a 32-bit seed. Or leave blank for a random seed, than create the new world
+
+>[!NOTE]
+> Seed generation does not use Mojang's algorithm, so seeds will differ from vanilla Minecraft
+
 ## Features
 Minethon is still in it's early stage, so it only has barebone features. RIght now, Minethon contains the following:
 - Block Building and Placing
